@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IRCTC 2026 — 5 Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  width: 430px;
+  background: #111;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* NAV DOTS */
+.nav {
+  position: fixed;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.dot.active { background: #fff; transform: scale(1.4); }
+
+.nav-label {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 999;
+}
+.nav-btn {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  padding: 8px 22px;
+  border-radius: 30px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.28); }
+
+/* SLIDE CONTAINER */
+.slides { width: 430px; }
+
+.slide {
+  width: 430px;
+  height: 932px;
+  position: relative;
+  display: none;
+  overflow: hidden;
+}
+.slide.active { display: flex; flex-direction: column; }
+
+/* ─────────────────────────────
+   CARD 1 — COVER
+───────────────────────────── */
+#card1 {
+  background: linear-gradient(145deg, #0d1b3e 0%, #0a0e1a 60%, #1c0a0a 100%);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 30px;
+}
+
+#card1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,140,0,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(30,80,200,0.15) 0%, transparent 50%);
+}
+
+#card1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.c1-inner { position: relative; z-index: 2; }
+
+.c1-year-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff6b00, #ff9d00);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  padding: 6px 18px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(255,140,0,0.4);
+}
+
+.c1-train {
+  font-size: 80px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 20px rgba(255,140,0,0.5));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.c1-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.c1-title span { color: #ff8c00; }
+
+.c1-subtitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+
+.c1-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.pill {
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill.green  { background: rgba(0,200,100,0.12); border: 1.5px solid rgba(0,200,100,0.35); color: #4eff9e; }
+.pill.yellow { background: rgba(255,220,0,0.12); border: 1.5px solid rgba(255,220,0,0.35); color: #ffe040; }
+.pill.orange { background: rgba(255,120,0,0.12); border: 1.5px solid rgba(255,120,0,0.35); color: #ffab40; }
+.pill.red    { background: rgba(255,60,60,0.12); border: 1.5px solid rgba(255,60,60,0.35); color: #ff6b6b; }
+
+.c1-swipe {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:0.9} }
+
+.c1-eff {
+  font-size: 11px;
+  color: rgba(255,165,0,0.6);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+/* ─────────────────────────────
+   SHARED INNER CARD STYLES
+───────────────────────────── */
+.card-bg-base {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+  position: relative;
+  text-align: center;
+}
+
+.card-number-bg {
+  position: absolute;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 280px;
+  font-weight: 400;
+  opacity: 0.04;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.slide-counter {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  opacity: 0.4;
+  color: #fff;
+}
+
+.card-icon-big {
+  font-size: 72px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 0 24px currentColor);
+  animation: float 3s ease-in-out infinite;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.card-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.card-desc {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.5;
+  margin-bottom: 36px;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+/* Compare Box */
+.compare-box {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.compare-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 3px;
+}
+
+.col-head {
+  padding: 10px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 10px 10px 0 0;
+}
+
+.col-old { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); margin-right: 3px; }
+.col-new { color: #fff; }
+
+.compare-cell {
+  padding: 22px 14px;
+  text-align: center;
+}
+
+.compare-cell.old-cell { background: rgba(255,255,255,0.05); margin-right: 3px; }
+
+.cell-time {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.old-cell .cell-time { color: rgba(255,255,255,0.35); }
+
+.cell-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.6;
+  color: #fff;
+}
+
+/* Change badge */
+.change-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  margin-bottom: 22px;
+}
+
+/* Rule line */
+.rule-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.6;
+  background: rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 14px 18px;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.rule-text strong { color: rgba(255,255,255,0.9); }
+
+/* IRCTC footer branding */
+.card-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.25;
+  color: #fff;
+}
+
+/* ─────────────────────────────
+   CARD 2 — FULL REFUND (Green)
+───────────────────────────── */
+#card2 {
+  background: linear-gradient(145deg, #062018 0%, #091a12 60%, #050e0a 100%);
+}
+#card2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(0,230,120,0.12) 0%, transparent 65%);
+}
+#card2::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,230,120,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,230,120,0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+#card2 .card-number-bg { color: #00e676; }
+#card2 .card-tag { background: rgba(0,230,100,0.15); border: 1.5px solid rgba(0,230,100,0.3); color: #4eff9e; }
+#card2 .card-icon-big { color: #4eff9e; }
+#card2 .col-new { background: rgba(0,230,100,0.15); color: #4eff9e; }
+#card2 .compare-cell.new-cell { background: rgba(0,230,100,0.1); }
+#card2 .new-cell .cell-time { color: #4eff9e; }
+#card2 .change-badge { background: rgba(0,230,100,0.12); border: 1.5px solid rgba(0,230,100,0.3); color: #4eff9e; }
+
+/* ─────────────────────────────
+   CARD 3 — 25% DEDUCTION (Yellow)
+───────────────────────────── */
+#card3 {
+  background: linear-gradient(145deg, #1a1500 0%, #130f00 60%, #0d0800 100%);
+}
+#card3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255,220,0,0.1) 0%, transparent 65%);
+}
+#card3::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,220,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,220,0,0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+#card3 .card-number-bg { color: #ffe040; }
+#card3 .card-tag { background: rgba(255,220,0,0.12); border: 1.5px solid rgba(255,220,0,0.3); color: #ffe040; }
+#card3 .card-icon-big { color: #ffe040; }
+#card3 .col-new { background: rgba(255,220,0,0.15); color: #ffe040; }
+#card3 .compare-cell.new-cell { background: rgba(255,220,0,0.08); }
+#card3 .new-cell .cell-time { color: #ffe040; }
+#card3 .change-badge { background: rgba(255,220,0,0.1); border: 1.5px solid rgba(255,220,0,0.3); color: #ffe040; }
+
+/* ─────────────────────────────
+   CARD 4 — 50% DEDUCTION (Orange)
+───────────────────────────── */
+#card4 {
+  background: linear-gradient(145deg, #1a0800 0%, #120600 60%, #0e0400 100%);
+}
+#card4::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255,120,0,0.12) 0%, transparent 65%);
+}
+#card4::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,120,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,120,0,0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+#card4 .card-number-bg { color: #ff7c00; }
+#card4 .card-tag { background: rgba(255,120,0,0.12); border: 1.5px solid rgba(255,120,0,0.3); color: #ffab40; }
+#card4 .card-icon-big { color: #ffab40; }
+#card4 .col-new { background: rgba(255,120,0,0.18); color: #ffab40; }
+#card4 .compare-cell.new-cell { background: rgba(255,120,0,0.1); }
+#card4 .new-cell .cell-time { color: #ffab40; }
+#card4 .change-badge { background: rgba(255,120,0,0.1); border: 1.5px solid rgba(255,120,0,0.3); color: #ffab40; }
+
+/* ─────────────────────────────
+   CARD 5 — ZERO REFUND (Red)
+───────────────────────────── */
+#card5 {
+  background: linear-gradient(145deg, #1a0505 0%, #120303 60%, #0e0202 100%);
+}
+#card5::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255,50,50,0.12) 0%, transparent 65%);
+}
+#card5::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,50,50,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,50,50,0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+#card5 .card-number-bg { color: #ff3333; }
+#card5 .card-tag { background: rgba(255,50,50,0.12); border: 1.5px solid rgba(255,50,50,0.3); color: #ff6b6b; }
+#card5 .card-icon-big { color: #ff6b6b; }
+#card5 .col-new { background: rgba(255,50,50,0.18); color: #ff6b6b; }
+#card5 .compare-cell.new-cell { background: rgba(255,50,50,0.1); }
+#card5 .new-cell .cell-time { color: #ff6b6b; }
+#card5 .change-badge { background: rgba(255,50,50,0.1); border: 1.5px solid rgba(255,50,50,0.3); color: #ff6b6b; }
+</style>
+</head>
+<body>
+
+<div class="nav" id="navDots"></div>
+
+<div class="nav-label">
+  <button class="nav-btn" onclick="go(-1)">◀ Prev</button>
+  <button class="nav-btn" onclick="go(1)">Next ▶</button>
+</div>
+
+<div class="slides">
+
+  <!-- ══════════════════════════════
+       CARD 1 — COVER
+  ══════════════════════════════ -->
+  <div class="slide active" id="card1">
+    <div class="card-bg-base">
+      <div class="c1-inner">
+        <div class="c1-year-badge">🚆 April 2026 Update</div>
+        <div class="c1-train">🚂</div>
+        <div class="c1-title">IRCTC<br><span>CANCELLATION</span><br>RULES</div>
+        <div class="c1-subtitle">Old vs New — 2026</div>
+        <div class="c1-eff">⚡ Effective: April 2026 Onwards</div>
+        <div class="c1-pills">
+          <div class="pill green">✅ Full Refund</div>
+          <div class="pill yellow">🟡 25% Cut</div>
+          <div class="pill orange">🟠 50% Cut</div>
+          <div class="pill red">🔴 Zero Refund</div>
+        </div>
+        <div class="c1-swipe">▶ Swipe to see each rule</div>
+      </div>
+    </div>
+    <div class="card-footer">IRCTC · Indian Railways · 2026</div>
+  </div>
+
+  <!-- ══════════════════════════════
+       CARD 2 — FULL REFUND
+  ══════════════════════════════ -->
+  <div class="slide" id="card2">
+    <div class="card-bg-base">
+      <div class="card-number-bg">100%</div>
+      <div class="slide-counter">2 / 5</div>
+
+      <div class="card-tag">✅ Rule 1 of 4</div>
+      <div class="card-icon-big">💰</div>
+      <div class="card-headline">FULL REFUND</div>
+      <div class="card-desc">Cancel early — get everything back</div>
+
+      <div class="compare-box">
+        <div class="compare-header">
+          <div class="col-head col-old">OLD RULE</div>
+          <div class="col-head col-new">NEW RULE ✦</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell old-cell">
+            <div class="cell-time">&gt; 48h</div>
+            <div class="cell-label">Before departure</div>
+          </div>
+          <div class="compare-cell new-cell">
+            <div class="cell-time">&gt; 72h</div>
+            <div class="cell-label">Before departure</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="change-badge">
+        ⬆ Window extended by 24 hours
+      </div>
+
+      <div class="rule-text">
+        Cancel your ticket <strong>more than 72 hours</strong> before the train departs to receive a <strong>100% full refund</strong>. Previously this was 48 hours.
+      </div>
+    </div>
+    <div class="card-footer">IRCTC · Indian Railways · 2026</div>
+  </div>
+
+  <!-- ══════════════════════════════
+       CARD 3 — 25% DEDUCTION
+  ══════════════════════════════ -->
+  <div class="slide" id="card3">
+    <div class="card-bg-base">
+      <div class="card-number-bg">25%</div>
+      <div class="slide-counter">3 / 5</div>
+
+      <div class="card-tag">🟡 Rule 2 of 4</div>
+      <div class="card-icon-big">💸</div>
+      <div class="card-headline">25% DEDUCTED</div>
+      <div class="card-desc">You lose one quarter of the fare</div>
+
+      <div class="compare-box">
+        <div class="compare-header">
+          <div class="col-head col-old">OLD RULE</div>
+          <div class="col-head col-new">NEW RULE ✦</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell old-cell">
+            <div class="cell-time">12–48h</div>
+            <div class="cell-label">Before departure</div>
+          </div>
+          <div class="compare-cell new-cell">
+            <div class="cell-time">24–72h</div>
+            <div class="cell-label">Before departure</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="change-badge">
+        🔄 Window shifted & extended
+      </div>
+
+      <div class="rule-text">
+        If you cancel between <strong>24 to 72 hours</strong> before departure, <strong>25% of the fare</strong> will be deducted. Earlier the window was 12 to 48 hours.
+      </div>
+    </div>
+    <div class="card-footer">IRCTC · Indian Railways · 2026</div>
+  </div>
+
+  <!-- ══════════════════════════════
+       CARD 4 — 50% DEDUCTION
+  ══════════════════════════════ -->
+  <div class="slide" id="card4">
+    <div class="card-bg-base">
+      <div class="card-number-bg">50%</div>
+      <div class="slide-counter">4 / 5</div>
+
+      <div class="card-tag">🟠 Rule 3 of 4</div>
+      <div class="card-icon-big">⚠️</div>
+      <div class="card-headline">50% DEDUCTED</div>
+      <div class="card-desc">Heavy penalty — half fare gone</div>
+
+      <div class="compare-box">
+        <div class="compare-header">
+          <div class="col-head col-old">OLD RULE</div>
+          <div class="col-head col-new">NEW RULE ✦</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell old-cell">
+            <div class="cell-time">4–12h</div>
+            <div class="cell-label">Before departure</div>
+          </div>
+          <div class="compare-cell new-cell">
+            <div class="cell-time">8–24h</div>
+            <div class="cell-label">Before departure</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="change-badge">
+        ↕ Window shifted forward
+      </div>
+
+      <div class="rule-text">
+        Cancelling between <strong>8 to 24 hours</strong> before departure means you lose <strong>50% of the fare</strong>. The old window was 4 to 12 hours.
+      </div>
+    </div>
+    <div class="card-footer">IRCTC · Indian Railways · 2026</div>
+  </div>
+
+  <!-- ══════════════════════════════
+       CARD 5 — ZERO REFUND
+  ══════════════════════════════ -->
+  <div class="slide" id="card5">
+    <div class="card-bg-base">
+      <div class="card-number-bg">0%</div>
+      <div class="slide-counter">5 / 5</div>
+
+      <div class="card-tag">🔴 Rule 4 of 4</div>
+      <div class="card-icon-big">🚫</div>
+      <div class="card-headline">ZERO REFUND</div>
+      <div class="card-desc">Too late — no money back at all</div>
+
+      <div class="compare-box">
+        <div class="compare-header">
+          <div class="col-head col-old">OLD RULE</div>
+          <div class="col-head col-new">NEW RULE ✦</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell old-cell">
+            <div class="cell-time">&lt; 4h</div>
+            <div class="cell-label">Before departure</div>
+          </div>
+          <div class="compare-cell new-cell">
+            <div class="cell-time">&lt; 8h</div>
+            <div class="cell-label">Before departure</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="change-badge">
+        ⚠ Danger zone DOUBLED to 8h!
+      </div>
+
+      <div class="rule-text">
+        Cancel less than <strong>8 hours</strong> before departure and you get <strong>nothing back</strong>. This window has doubled from the old 4-hour rule — be very careful!
+      </div>
+    </div>
+    <div class="card-footer">IRCTC · Indian Railways · 2026</div>
+  </div>
+
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const navEl = document.getElementById('navDots');
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    navEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    document.querySelectorAll('.dot')[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    document.querySelectorAll('.dot')[current].classList.add('active');
+  }
+
+  function go(dir) { goTo(current + dir); }
+
+  // Keyboard support
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(-1);
+  });
+
+  // Swipe support
+  let ts = 0;
+  document.addEventListener('touchstart', e => ts = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const diff = ts - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) go(diff > 0 ? 1 : -1);
+  });
+</script>
+</body>
+</html>
